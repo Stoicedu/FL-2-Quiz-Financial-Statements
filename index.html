@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍎 Apple's Financial Journey Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <style>
+        /* Apple Financial Quiz Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .quiz-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .quiz-header h1 .fab {
+            color: #ffffff;
+            margin-right: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Progress Bar */
+        .quiz-progress {
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            padding: 8px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            height: 8px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.3s ease;
+            width: 10%;
+        }
+
+        .progress-info {
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-category {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .question-number {
+            color: #666;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #2d3748;
+            line-height: 1.5;
+        }
+
+        /* Options */
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.15);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-color: #4CAF50;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        .option-letter {
+            width: 35px;
+            height: 35px;
+            background: #6c757d;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .option.selected .option-letter {
+            background: rgba(255,255,255,0.9);
+            color: #4CAF50;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        /* Explanation */
+        .explanation {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .explanation.correct,
+        .explanation-header .correct {
+            background: #e8f5e8;
+            border-color: #4CAF50;
+            color: #2e7d2e;
+        }
+
+        .explanation.incorrect,
+        .explanation-header .incorrect {
+            background: #fde8e8;
+            border-color: #f44336;
+            color: #c62828;
+        }
+
+        .explanation-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .explanation-header i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .explanation-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: auto;
+        }
+
+        .nav-btn {
+            flex: 1;
+            max-width: 200px;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .nav-btn:not(:disabled) {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .nav-btn:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn:disabled {
+            background: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Results */
+        .results-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .results-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            max-width: 500px;
+            width: 100%;
+            animation: scaleIn 0.6s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .results-card h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #2d3748;
+        }
+
+        .results-card h2 i {
+            color: #ffd700;
+            margin-right: 10px;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .score-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #4CAF50;
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 2rem;
+            color: #6c757d;
+            margin-left: 5px;
+        }
+
+        .score-percentage {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 25px;
+        }
+
+        .performance-message {
+            margin-bottom: 30px;
+        }
+
+        .performance-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .performance-text {
+            font-size: 1.1rem;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .quiz-header h1 {
+                font-size: 2rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .question-card {
+                padding: 25px;
+            }
+            
+            .option {
+                padding: 15px;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-btn {
+                font-size: 0.9rem;
+                padding: 12px 20px;
+            }
+            
+            .results-card {
+                padding: 30px 25px;
+            }
+            
+            .score-number {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .quiz-header h1 {
+                font-size: 1.7rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="quiz-header">
+            <h1><i class="fab fa-apple"></i> Apple's Financial Journey Quiz</h1>
+            <p class="subtitle">Test your knowledge of Apple's financial statements and business metrics</p>
+        </header>
+
+        <div class="quiz-progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-info">
+                <span id="currentQuestion">1</span> / <span id="totalQuestions">10</span>
+            </div>
+        </div>
+
+        <div class="quiz-container" id="quizContainer">
+            <!-- Questions will be dynamically inserted here -->
+        </div>
+
+        <div class="navigation">
+            <button id="prevBtn" class="nav-btn" disabled>
+                <i class="fas fa-arrow-left"></i> Previous
+            </button>
+            <button id="nextBtn" class="nav-btn">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="results-container" id="resultsContainer" style="display: none;">
+            <div class="results-card">
+                <h2><i class="fas fa-trophy"></i> Quiz Complete!</h2>
+                <div class="score-display">
+                    <span class="score-number" id="finalScore">0</span>
+                    <span class="score-total">/ 10</span>
+                </div>
+                <div class="score-percentage" id="scorePercentage">0%</div>
+                <div class="performance-message" id="performanceMessage"></div>
+                <button id="restartBtn" class="restart-btn">
+                    <i class="fas fa-redo"></i> Restart Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data - Apple Financial Journey
+        const quizData = [
+            {
+                id: 1,
+                category: "iPhone 17 & Revenue (Based on Slides 3, 8)",
+                question: "If Apple sells one iPhone 16 for $1,000 and sells 10 million units per month, what is the total revenue?",
+                options: [
+                    "A) $1 billion",
+                    "B) $10 billion",
+                    "C) $100 billion", 
+                    "D) $1 million"
+                ],
+                correct: 1, // Index of correct answer (B)
+                explanation: "$10 billion - Revenue = Price × Quantity ($1,000 × 10,000,000)"
+            },
+            {
+                id: 2,
+                category: "Income Statement Basics (Based on Slides 7, 12)",
+                question: "What does an Income Statement show?",
+                options: [
+                    "A) Assets and liabilities at a specific point in time",
+                    "B) Actual cash movements",
+                    "C) Revenues and expenses over a specific period",
+                    "D) Stock price changes"
+                ],
+                correct: 2, // Index of correct answer (C)
+                explanation: "Revenues and expenses over a specific period - This is the basic definition of an Income Statement"
+            },
+            {
+                id: 3,
+                category: "Apple's Real Financial Data (Based on Slide 8)",
+                question: "What percentage of Apple's Q4 2024 revenue did iPhone sales represent?",
+                options: [
+                    "A) 25%",
+                    "B) 35%",
+                    "C) 49%",
+                    "D) 65%"
+                ],
+                correct: 2, // Index of correct answer (C)
+                explanation: "49% - Apple's actual data ($46.22B ÷ $94.93B)"
+            },
+            {
+                id: 4,
+                category: "Cost Types (Based on Slide 11)",
+                question: "What do you call Revenue minus Cost of Goods Sold (COGS)?",
+                options: [
+                    "A) Net Income",
+                    "B) Operating Income",
+                    "C) Gross Margin",
+                    "D) Total Expenses"
+                ],
+                correct: 2, // Index of correct answer (C)
+                explanation: "Gross Margin - This is the definition of gross profit margin"
+            },
+            {
+                id: 5,
+                category: "Balance Sheet Equation (Based on Slides 14, 15)",
+                question: "What is the fundamental equation of a Balance Sheet?",
+                options: [
+                    "A) Revenue - Expenses = Profit",
+                    "B) Assets = Liabilities + Equity",
+                    "C) Cash In - Cash Out = Net Cash",
+                    "D) Sales × Price = Revenue"
+                ],
+                correct: 1, // Index of correct answer (B)
+                explanation: "Assets = Liabilities + Equity - This is the fundamental accounting equation"
+            },
+            {
+                id: 6,
+                category: "Apple's Balance Sheet (Based on Slide 16)",
+                question: "What were Apple's approximate total assets in 2024?",
+                options: [
+                    "A) $95 billion",
+                    "B) $200 billion",
+                    "C) $365 billion",
+                    "D) $500 billion"
+                ],
+                correct: 2, // Index of correct answer (C)
+                explanation: "$365 billion - Apple's actual total assets in 2024"
+            },
+            {
+                id: 7,
+                category: "Net Assets vs Equity (Based on Slide 18)",
+                question: "What is the relationship between Net Assets and Equity?",
+                options: [
+                    "A) Net Assets are larger",
+                    "B) Equity is larger",
+                    "C) They are equal in value",
+                    "D) They are completely unrelated"
+                ],
+                correct: 2, // Index of correct answer (C)
+                explanation: "They are equal in value - Net Assets = Equity (same concept, different perspectives)"
+            },
+            {
+                id: 8,
+                category: "Profit vs Cash Mystery (Based on Slides 22, 23)",
+                question: "Why did Apple's cash decrease by $0.79B despite earning $14.74B in profit?",
+                options: [
+                    "A) Calculation error",
+                    "B) Different perspectives (accrual vs cash accounting)",
+                    "C) Because losses occurred",
+                    "D) Because of high taxes"
+                ],
+                correct: 1, // Index of correct answer (B)
+                explanation: "Different perspectives - Accrual accounting (Income Statement) vs Cash accounting (Cash Flow Statement)"
+            },
+            {
+                id: 9,
+                category: "Capital Investment Concept (Based on Slide 25)",
+                question: "When Apple purchases a new factory for $5B, how is this classified?",
+                options: [
+                    "A) Immediate expense",
+                    "B) Recorded as an asset",
+                    "C) Recorded as a liability",
+                    "D) Recorded as revenue"
+                ],
+                correct: 1, // Index of correct answer (B)
+                explanation: "Recorded as an asset - Capital investments that create long-term value are treated as assets"
+            },
+            {
+                id: 10,
+                category: "Three Financial Statements Connection (Based on Slide 27)",
+                question: "When Apple sells an iPhone, how are the three financial statements affected?",
+                options: [
+                    "A) Only Income Statement is affected",
+                    "B) Only Balance Sheet is affected",
+                    "C) Only Cash Flow Statement is affected",
+                    "D) All three financial statements are affected"
+                ],
+                correct: 3, // Index of correct answer (D)
+                explanation: "All three financial statements are affected - They are interconnected and each transaction impacts multiple statements"
+            }
+        ];
+
+        // Performance messages based on score
+        const performanceMessages = {
+            excellent: {
+                range: [9, 10],
+                message: "🏆 Excellent! You have a strong understanding of financial statements and Apple's business metrics!",
+                emoji: "🌟"
+            },
+            good: {
+                range: [7, 8],
+                message: "👍 Good job! You have a solid grasp of financial concepts with room for improvement.",
+                emoji: "📈"
+            },
+            average: {
+                range: [5, 6],
+                message: "📚 Not bad! You understand the basics, but reviewing financial statement concepts would be beneficial.",
+                emoji: "💡"
+            },
+            needsWork: {
+                range: [0, 4],
+                message: "📖 Keep studying! Financial statements can be tricky, but with more practice you'll master them.",
+                emoji: "🎯"
+            }
+        };
+
+        class AppleFinancialQuiz {
+            constructor() {
+                this.currentQuestion = 0;
+                this.userAnswers = [];
+                this.score = 0;
+                this.quizStarted = false;
+                
+                this.initializeElements();
+                this.setupEventListeners();
+                this.displayQuestion();
+            }
+            
+            initializeElements() {
+                this.quizContainer = document.getElementById('quizContainer');
+                this.resultsContainer = document.getElementById('resultsContainer');
+                this.prevBtn = document.getElementById('prevBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                this.progressFill = document.getElementById('progressFill');
+                this.currentQuestionSpan = document.getElementById('currentQuestion');
+                this.totalQuestionsSpan = document.getElementById('totalQuestions');
+                this.finalScore = document.getElementById('finalScore');
+                this.scorePercentage = document.getElementById('scorePercentage');
+                this.performanceMessage = document.getElementById('performanceMessage');
+                this.restartBtn = document.getElementById('restartBtn');
+                
+                // Set total questions
+                this.totalQuestionsSpan.textContent = quizData.length;
+            }
+            
+            setupEventListeners() {
+                this.prevBtn.addEventListener('click', () => this.previousQuestion());
+                this.nextBtn.addEventListener('click', () => this.nextQuestion());
+                this.restartBtn.addEventListener('click', () => this.restartQuiz());
+            }
+            
+            displayQuestion() {
+                const question = quizData[this.currentQuestion];
+                
+                this.quizContainer.innerHTML = `
+                    <div class="question-card">
+                        <div class="question-header">
+                            <span class="question-category">${question.category}</span>
+                            <span class="question-number">Question ${this.currentQuestion + 1}</span>
+                        </div>
+                        <h2 class="question-text">${question.question}</h2>
+                        <div class="options-container">
+                            ${question.options.map((option, index) => `
+                                <div class="option ${this.userAnswers[this.currentQuestion] === index ? 'selected' : ''}" 
+                                     data-index="${index}" 
+                                     onclick="quiz.selectOption(${index})">
+                                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                                    <div class="option-text">${option.substring(3)}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        ${this.userAnswers[this.currentQuestion] !== undefined ? `
+                            <div class="explanation">
+                                <div class="explanation-header">
+                                    <i class="fas ${this.userAnswers[this.currentQuestion] === question.correct ? 'fa-check-circle correct' : 'fa-times-circle incorrect'}"></i>
+                                    ${this.userAnswers[this.currentQuestion] === question.correct ? 'Correct!' : 'Incorrect'}
+                                </div>
+                                <div class="explanation-text">${question.explanation}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                
+                this.updateProgress();
+                this.updateNavigationButtons();
+            }
+            
+            selectOption(index) {
+                if (this.userAnswers[this.currentQuestion] !== undefined) return; // Already answered
+                
+                this.userAnswers[this.currentQuestion] = index;
+                this.displayQuestion();
+                
+                // Auto-advance after 2 seconds if not on last question
+                if (this.currentQuestion < quizData.length - 1) {
+                    setTimeout(() => {
+                        if (this.userAnswers[this.currentQuestion] !== undefined) {
+                            this.nextQuestion();
+                        }
+                    }, 2000);
+                } else {
+                    // Last question - show finish button
+                    this.nextBtn.textContent = 'Finish Quiz';
+                    this.nextBtn.innerHTML = '<i class="fas fa-flag-checkered"></i> Finish Quiz';
+                }
+            }
+            
+            updateProgress() {
+                const progress = ((this.currentQuestion + 1) / quizData.length) * 100;
+                this.progressFill.style.width = `${progress}%`;
+                this.currentQuestionSpan.textContent = this.currentQuestion + 1;
+            }
+            
+            updateNavigationButtons() {
+                this.prevBtn.disabled = this.currentQuestion === 0;
+                
+                if (this.currentQuestion === quizData.length - 1) {
+                    if (this.userAnswers[this.currentQuestion] !== undefined) {
+                        this.nextBtn.innerHTML = '<i class="fas fa-flag-checkered"></i> Finish Quiz';
+                    } else {
+                        this.nextBtn.innerHTML = 'Select an answer';
+                        this.nextBtn.disabled = true;
+                    }
+                } else {
+                    this.nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
+                    this.nextBtn.disabled = this.userAnswers[this.currentQuestion] === undefined;
+                }
+            }
+            
+            previousQuestion() {
+                if (this.currentQuestion > 0) {
+                    this.currentQuestion--;
+                    this.displayQuestion();
+                }
+            }
+            
+            nextQuestion() {
+                if (this.currentQuestion < quizData.length - 1) {
+                    this.currentQuestion++;
+                    this.displayQuestion();
+                } else {
+                    // Finish quiz
+                    this.finishQuiz();
+                }
+            }
+            
+            finishQuiz() {
+                this.calculateScore();
+                this.showResults();
+            }
+            
+            calculateScore() {
+                this.score = 0;
+                this.userAnswers.forEach((answer, index) => {
+                    if (answer === quizData[index].correct) {
+                        this.score++;
+                    }
+                });
+            }
+            
+            showResults() {
+                this.quizContainer.style.display = 'none';
+                this.resultsContainer.style.display = 'block';
+                document.querySelector('.navigation').style.display = 'none';
+                document.querySelector('.quiz-progress').style.display = 'none';
+                
+                this.finalScore.textContent = this.score;
+                const percentage = Math.round((this.score / quizData.length) * 100);
+                this.scorePercentage.textContent = `${percentage}%`;
+                
+                // Determine performance message
+                let message = performanceMessages.needsWork;
+                for (const key in performanceMessages) {
+                    const perf = performanceMessages[key];
+                    if (this.score >= perf.range[0] && this.score <= perf.range[1]) {
+                        message = perf;
+                        break;
+                    }
+                }
+                
+                this.performanceMessage.innerHTML = `
+                    <div class="performance-emoji">${message.emoji}</div>
+                    <div class="performance-text">${message.message}</div>
+                `;
+                
+                // Add confetti effect for high scores
+                if (this.score >= 8) {
+                    this.addConfettiEffect();
+                }
+            }
+            
+            addConfettiEffect() {
+                // Simple confetti effect
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.className = 'confetti';
+                        confetti.style.left = Math.random() * 100 + '%';
+                        confetti.style.animationDelay = Math.random() * 3 + 's';
+                        confetti.style.backgroundColor = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57'][Math.floor(Math.random() * 5)];
+                        document.body.appendChild(confetti);
+                        
+                        setTimeout(() => {
+                            confetti.remove();
+                        }, 4000);
+                    }, i * 100);
+                }
+            }
+            
+            restartQuiz() {
+                this.currentQuestion = 0;
+                this.userAnswers = [];
+                this.score = 0;
+                
+                this.quizContainer.style.display = 'block';
+                this.resultsContainer.style.display = 'none';
+                document.querySelector('.navigation').style.display = 'flex';
+                document.querySelector('.quiz-progress').style.display = 'block';
+                
+                this.displayQuestion();
+            }
+        }
+
+        // Initialize the quiz when the page loads
+        let quiz;
+        document.addEventListener('DOMContentLoaded', () => {
+            quiz = new AppleFinancialQuiz();
+        });
+    </script>
+</body>
+</html>
